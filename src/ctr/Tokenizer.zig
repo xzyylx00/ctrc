@@ -31,8 +31,6 @@ pub const Token = struct {
         keyword_break,
         keyword_continue,
         keyword_nil,
-        keyword_external,
-        keyword_internal,
         keyword_runtime,
 
         colon,
@@ -91,11 +89,7 @@ pub const Token = struct {
                 }
             },
             'd' => {},
-            'e' => {
-                if (std.mem.eql(u8, "external", string)) {
-                    return .keyword_external;
-                }
-            },
+            'e' => {},
             'f' => {
                 if (std.mem.eql(u8, "function", string)) {
                     return .keyword_function;
@@ -108,8 +102,6 @@ pub const Token = struct {
                     return .keyword_in;
                 } else if (std.mem.eql(u8, "inout", string)) {
                     return .keyword_inout;
-                } else if (std.mem.eql(u8, "internal", string)) {
-                    return .keyword_internal;
                 }
             },
             'j' => {},

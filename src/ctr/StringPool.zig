@@ -45,10 +45,13 @@ pub fn init(allocator: std.mem.Allocator, default_size: StringHandle) error{OutO
 
 pub fn deinit(self: *Self) void {
     while (!self.lock.tryLock()) {}
-    self.map.clearAndFree();
-    for (self.back) |key| {
-        self.allocator.free(key);
+
+    var iter = self.map.keyIterator();
+    while (iter.next()) |key| {
+        self.allocator.free(key.*);
     }
+
+    self.map.clearAndFree();
     self.allocator.free(self.back);
     self.* = Self{
         .allocator = undefined,

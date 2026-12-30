@@ -40,8 +40,6 @@ pub const Kind = enum(u8) {
     function_attributes_optional,
     function_attributes,
     function_attribute,
-    function_external_attribute,
-    function_internal_attribute,
     function_body,
     call,
     runtime_expression,
@@ -126,13 +124,8 @@ const Data = union(Kind) {
         attribute: ASTNodeHandle,
     },
     function_attribute: struct {
-        attribute: ASTNodeHandle,
-    },
-    function_external_attribute: struct {
-        expression: ASTNodeHandle,
-    },
-    function_internal_attribute: struct {
-        expression: ASTNodeHandle,
+        kind: StringPool.StringHandle,
+        expression: ?ASTNodeHandle,
     },
     function_body: struct {
         expression: ?ASTNodeHandle,

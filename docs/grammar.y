@@ -1,5 +1,5 @@
 %token COMMA LBRACE RBRACE LPAREN RPAREN SEMI COLON EQ UNDERSCORE PERCENT DOT
-%token MATCH CASE FUNCTION TYPE EXTERNAL INTERNAL IN OUT INOUT REF PTR
+%token MATCH CASE FUNCTION TYPE IN OUT INOUT REF PTR
 %token CONTINUE BREAK RUNTIME
 %token IDENTIFIER STRING INTEGER FLOAT CHAR MACRO NIL
 
@@ -20,9 +20,7 @@ FunctionParameters: FunctionParameters COMMA FunctionParameter | FunctionParamet
 FunctionParameter: AccessAttribute IDENTIFIER TypeAttribute
 FunctionAttributesOptional: FunctionAttributes | /* empty */
 FunctionAttributes: FunctionAttributes FunctionAttribute | FunctionAttribute
-FunctionAttribute: FunctionExternalAttribute | FunctionInternalAttribute
-FunctionExternalAttribute: EXTERNAL LPAREN Expressions RPAREN
-FunctionInternalAttribute: INTERNAL LPAREN Expressions RPAREN
+FunctionAttribute: IDENTIFIER LPAREN Expressions RPAREN | IDENTIFIER LPAREN RPAREN
 FunctionBody:  COLON Expressions | /* empty */
 Call: NonAttributedExpression LPAREN Expressions RPAREN | NonAttributedExpression LPAREN RPAREN
 RuntimeExpression: RUNTIME LPAREN Expression RPAREN

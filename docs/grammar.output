@@ -56,77 +56,73 @@ Grammar
    37 FunctionAttributes: FunctionAttributes FunctionAttribute
    38                   | FunctionAttribute
 
-   39 FunctionAttribute: FunctionExternalAttribute
-   40                  | FunctionInternalAttribute
+   39 FunctionAttribute: IDENTIFIER LPAREN Expressions RPAREN
+   40                  | IDENTIFIER LPAREN RPAREN
 
-   41 FunctionExternalAttribute: EXTERNAL LPAREN Expressions RPAREN
+   41 FunctionBody: COLON Expressions
+   42             | ε
 
-   42 FunctionInternalAttribute: INTERNAL LPAREN Expressions RPAREN
+   43 Call: NonAttributedExpression LPAREN Expressions RPAREN
+   44     | NonAttributedExpression LPAREN RPAREN
 
-   43 FunctionBody: COLON Expressions
-   44             | ε
+   45 RuntimeExpression: RUNTIME LPAREN Expression RPAREN
 
-   45 Call: NonAttributedExpression LPAREN Expressions RPAREN
-   46     | NonAttributedExpression LPAREN RPAREN
+   46 Literal: STRING
+   47        | INTEGER
+   48        | FLOAT
+   49        | CHAR
+   50        | Identifier
+   51        | MACRO
+   52        | NIL
 
-   47 RuntimeExpression: RUNTIME LPAREN Expression RPAREN
+   53 Identifier: Identifier DOT IDENTIFIER
+   54           | IDENTIFIER
 
-   48 Literal: STRING
-   49        | INTEGER
-   50        | FLOAT
-   51        | CHAR
-   52        | Identifier
-   53        | MACRO
-   54        | NIL
+   55 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries RBRACE
 
-   55 Identifier: Identifier DOT IDENTIFIER
-   56           | IDENTIFIER
+   56 Statements: Statements Statement
+   57           | Statement
 
-   57 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries RBRACE
+   58 Statement: CallStatement
+   59          | AssignmentStatement
+   60          | ContinueStatement
+   61          | BreakStatement
+   62          | LabelStatement
 
-   58 Statements: Statements Statement
-   59           | Statement
+   63 CallStatement: Call SEMI
 
-   60 Statement: CallStatement
-   61          | AssignmentStatement
-   62          | ContinueStatement
-   63          | BreakStatement
-   64          | LabelStatement
+   64 AssignmentStatement: AssignmentTarget EQ Expressions SEMI
 
-   65 CallStatement: Call SEMI
+   65 AssignmentTarget: AccessAttribute IDENTIFIER TypeAttribute
+   66                 | Identifier
+   67                 | UNDERSCORE
 
-   66 AssignmentStatement: AssignmentTarget EQ Expressions SEMI
+   68 ContinueStatement: CONTINUE IDENTIFIER Expressions SEMI
 
-   67 AssignmentTarget: AccessAttribute IDENTIFIER TypeAttribute
-   68                 | Identifier
-   69                 | UNDERSCORE
+   69 BreakStatement: BREAK IDENTIFIER Expressions SEMI
 
-   70 ContinueStatement: CONTINUE IDENTIFIER Expressions SEMI
+   70 LabelStatement: IDENTIFIER COLON MatchExpression SEMI
+   71               | IDENTIFIER COLON SEMI
 
-   71 BreakStatement: BREAK IDENTIFIER Expressions SEMI
+   72 TypeAttributeOptional: TypeAttribute
+   73                      | ε
 
-   72 LabelStatement: IDENTIFIER COLON MatchExpression SEMI
-   73               | IDENTIFIER COLON SEMI
+   74 TypeAttribute: COLON Expression
 
-   74 TypeAttributeOptional: TypeAttribute
-   75                      | ε
+   75 TypeEntries: TypeEntries TypeEntry
+   76            | TypeEntry
 
-   76 TypeAttribute: COLON Expression
+   77 TypeEntry: IDENTIFIER TypeAttributeOptional SEMI
 
-   77 TypeEntries: TypeEntries TypeEntry
-   78            | TypeEntry
+   78 AccessAttribute: IN
+   79                | OUT
+   80                | INOUT
 
-   79 TypeEntry: IDENTIFIER TypeAttributeOptional SEMI
+   81 PointerAttribute: PTR
+   82                 | REF
 
-   80 AccessAttribute: IN
-   81                | OUT
-   82                | INOUT
-
-   83 PointerAttribute: PTR
-   84                 | REF
-
-   85 AttributedExpression: AccessAttribute Expression
-   86                     | PointerAttribute AttributedExpression
+   83 AttributedExpression: AccessAttribute Expression
+   84                     | PointerAttribute AttributedExpression
 
 
 Terminals, with rules where they appear
@@ -134,163 +130,155 @@ Terminals, with rules where they appear
     $end (0) 0
     error (256)
     COMMA (258) 2 32
-    LBRACE (259) 22 25 57
-    RBRACE (260) 22 25 57
-    LPAREN (261) 12 25 29 41 42 45 46 47 57
-    RPAREN (262) 12 25 29 41 42 45 46 47 57
-    SEMI (263) 28 65 66 70 71 72 73 79
-    COLON (264) 28 43 72 73 76
-    EQ (265) 66
-    UNDERSCORE (266) 69
+    LBRACE (259) 22 25 55
+    RBRACE (260) 22 25 55
+    LPAREN (261) 12 25 29 39 40 43 44 45 55
+    RPAREN (262) 12 25 29 39 40 43 44 45 55
+    SEMI (263) 28 63 64 68 69 70 71 77
+    COLON (264) 28 41 70 71 74
+    EQ (265) 64
+    UNDERSCORE (266) 67
     PERCENT (267) 29
-    DOT (268) 55
+    DOT (268) 53
     MATCH (269) 25
     CASE (270) 28
     FUNCTION (271) 29
-    TYPE (272) 57
-    EXTERNAL (273) 41
-    INTERNAL (274) 42
-    IN (275) 80
-    OUT (276) 81
-    INOUT (277) 82
-    REF (278) 84
-    PTR (279) 83
-    CONTINUE (280) 70
-    BREAK (281) 71
-    RUNTIME (282) 47
-    IDENTIFIER (283) 34 55 56 67 70 71 72 73 79
-    STRING (284) 48
-    INTEGER (285) 49
-    FLOAT (286) 50
-    CHAR (287) 51
-    MACRO (288) 53
-    NIL (289) 54
+    TYPE (272) 55
+    IN (273) 78
+    OUT (274) 79
+    INOUT (275) 80
+    REF (276) 82
+    PTR (277) 81
+    CONTINUE (278) 68
+    BREAK (279) 69
+    RUNTIME (280) 45
+    IDENTIFIER (281) 34 39 40 53 54 65 68 69 70 71 77
+    STRING (282) 46
+    INTEGER (283) 47
+    FLOAT (284) 48
+    CHAR (285) 49
+    MACRO (286) 51
+    NIL (287) 52
 
 
 Nonterminals, with rules where they appear
 
-    $accept (35)
+    $accept (33)
         on left: 0
-    Program (36)
+    Program (34)
         on left: 1
         on right: 0
-    Expressions (37)
+    Expressions (35)
         on left: 2 3
-        on right: 2 12 23 24 28 41 42 43 45 66 70 71
-    NonAttributedExpression (38)
+        on right: 2 12 23 24 28 39 41 43 64 68 69
+    NonAttributedExpression (36)
         on left: 4 5 6 7 8 9 10 11
-        on right: 45 46
-    WrappedExpressions (39)
+        on right: 43 44
+    WrappedExpressions (37)
         on left: 12
         on right: 10 19
-    Expression (40)
+    Expression (38)
         on left: 13 14 15 16 17 18 19 20 21
-        on right: 2 3 25 28 47 57 76 85
-    Block (41)
+        on right: 2 3 25 28 45 55 74 83
+    Block (39)
         on left: 22
         on right: 4 13
-    BlockBody (42)
+    BlockBody (40)
         on left: 23 24
         on right: 1 22
-    MatchExpression (43)
+    MatchExpression (41)
         on left: 25
-        on right: 8 17 72
-    MatchCases (44)
+        on right: 8 17 70
+    MatchCases (42)
         on left: 26 27
         on right: 25 26
-    MatchCase (45)
+    MatchCase (43)
         on left: 28
         on right: 26 27
-    Function (46)
+    Function (44)
         on left: 29
         on right: 6 15
-    FunctionParametersOptional (47)
+    FunctionParametersOptional (45)
         on left: 30 31
         on right: 29
-    FunctionParameters (48)
+    FunctionParameters (46)
         on left: 32 33
         on right: 30 32
-    FunctionParameter (49)
+    FunctionParameter (47)
         on left: 34
         on right: 32 33
-    FunctionAttributesOptional (50)
+    FunctionAttributesOptional (48)
         on left: 35 36
         on right: 29
-    FunctionAttributes (51)
+    FunctionAttributes (49)
         on left: 37 38
         on right: 35 37
-    FunctionAttribute (52)
+    FunctionAttribute (50)
         on left: 39 40
         on right: 37 38
-    FunctionExternalAttribute (53)
-        on left: 41
-        on right: 39
-    FunctionInternalAttribute (54)
-        on left: 42
-        on right: 40
-    FunctionBody (55)
-        on left: 43 44
+    FunctionBody (51)
+        on left: 41 42
         on right: 29
-    Call (56)
-        on left: 45 46
-        on right: 5 14 65
-    RuntimeExpression (57)
-        on left: 47
+    Call (52)
+        on left: 43 44
+        on right: 5 14 63
+    RuntimeExpression (53)
+        on left: 45
         on right: 9 18
-    Literal (58)
-        on left: 48 49 50 51 52 53 54
+    Literal (54)
+        on left: 46 47 48 49 50 51 52
         on right: 11 21
-    Identifier (59)
-        on left: 55 56
-        on right: 52 55 68
-    Type (60)
-        on left: 57
+    Identifier (55)
+        on left: 53 54
+        on right: 50 53 66
+    Type (56)
+        on left: 55
         on right: 7 16
-    Statements (61)
-        on left: 58 59
-        on right: 23 58
-    Statement (62)
-        on left: 60 61 62 63 64
-        on right: 58 59
-    CallStatement (63)
-        on left: 65
-        on right: 60
-    AssignmentStatement (64)
-        on left: 66
-        on right: 61
-    AssignmentTarget (65)
-        on left: 67 68 69
-        on right: 66
-    ContinueStatement (66)
-        on left: 70
-        on right: 62
-    BreakStatement (67)
-        on left: 71
-        on right: 63
-    LabelStatement (68)
-        on left: 72 73
+    Statements (57)
+        on left: 56 57
+        on right: 23 56
+    Statement (58)
+        on left: 58 59 60 61 62
+        on right: 56 57
+    CallStatement (59)
+        on left: 63
+        on right: 58
+    AssignmentStatement (60)
+        on left: 64
+        on right: 59
+    AssignmentTarget (61)
+        on left: 65 66 67
         on right: 64
-    TypeAttributeOptional (69)
-        on left: 74 75
-        on right: 79
-    TypeAttribute (70)
-        on left: 76
-        on right: 34 67 74
-    TypeEntries (71)
-        on left: 77 78
-        on right: 57 77
-    TypeEntry (72)
-        on left: 79
-        on right: 77 78
-    AccessAttribute (73)
-        on left: 80 81 82
-        on right: 34 67 85
-    PointerAttribute (74)
+    ContinueStatement (62)
+        on left: 68
+        on right: 60
+    BreakStatement (63)
+        on left: 69
+        on right: 61
+    LabelStatement (64)
+        on left: 70 71
+        on right: 62
+    TypeAttributeOptional (65)
+        on left: 72 73
+        on right: 77
+    TypeAttribute (66)
+        on left: 74
+        on right: 34 65 72
+    TypeEntries (67)
+        on left: 75 76
+        on right: 55 75
+    TypeEntry (68)
+        on left: 77
+        on right: 75 76
+    AccessAttribute (69)
+        on left: 78 79 80
+        on right: 34 65 83
+    PointerAttribute (70)
+        on left: 81 82
+        on right: 84
+    AttributedExpression (71)
         on left: 83 84
-        on right: 86
-    AttributedExpression (75)
-        on left: 85 86
-        on right: 20 86
+        on right: 20 84
 
 
 State 0
@@ -440,9 +428,9 @@ State 2
 
 State 3
 
-   69 AssignmentTarget: UNDERSCORE •
+   67 AssignmentTarget: UNDERSCORE •
 
-    $default  reduce using rule 69 (AssignmentTarget)
+    $default  reduce using rule 67 (AssignmentTarget)
 
 
 State 4
@@ -461,118 +449,118 @@ State 5
 
 State 6
 
-   57 Type: TYPE • LPAREN Expression RPAREN LBRACE TypeEntries RBRACE
+   55 Type: TYPE • LPAREN Expression RPAREN LBRACE TypeEntries RBRACE
 
     LPAREN  shift, and go to state 55
 
 
 State 7
 
-   80 AccessAttribute: IN •
+   78 AccessAttribute: IN •
 
-    $default  reduce using rule 80 (AccessAttribute)
+    $default  reduce using rule 78 (AccessAttribute)
 
 
 State 8
 
-   81 AccessAttribute: OUT •
+   79 AccessAttribute: OUT •
 
-    $default  reduce using rule 81 (AccessAttribute)
+    $default  reduce using rule 79 (AccessAttribute)
 
 
 State 9
 
-   82 AccessAttribute: INOUT •
+   80 AccessAttribute: INOUT •
 
-    $default  reduce using rule 82 (AccessAttribute)
+    $default  reduce using rule 80 (AccessAttribute)
 
 
 State 10
 
-   84 PointerAttribute: REF •
+   82 PointerAttribute: REF •
 
-    $default  reduce using rule 84 (PointerAttribute)
+    $default  reduce using rule 82 (PointerAttribute)
 
 
 State 11
 
-   83 PointerAttribute: PTR •
+   81 PointerAttribute: PTR •
 
-    $default  reduce using rule 83 (PointerAttribute)
+    $default  reduce using rule 81 (PointerAttribute)
 
 
 State 12
 
-   70 ContinueStatement: CONTINUE • IDENTIFIER Expressions SEMI
+   68 ContinueStatement: CONTINUE • IDENTIFIER Expressions SEMI
 
     IDENTIFIER  shift, and go to state 56
 
 
 State 13
 
-   71 BreakStatement: BREAK • IDENTIFIER Expressions SEMI
+   69 BreakStatement: BREAK • IDENTIFIER Expressions SEMI
 
     IDENTIFIER  shift, and go to state 57
 
 
 State 14
 
-   47 RuntimeExpression: RUNTIME • LPAREN Expression RPAREN
+   45 RuntimeExpression: RUNTIME • LPAREN Expression RPAREN
 
     LPAREN  shift, and go to state 58
 
 
 State 15
 
-   56 Identifier: IDENTIFIER •
-   72 LabelStatement: IDENTIFIER • COLON MatchExpression SEMI
-   73               | IDENTIFIER • COLON SEMI
+   54 Identifier: IDENTIFIER •
+   70 LabelStatement: IDENTIFIER • COLON MatchExpression SEMI
+   71               | IDENTIFIER • COLON SEMI
 
     COLON  shift, and go to state 59
 
-    $default  reduce using rule 56 (Identifier)
+    $default  reduce using rule 54 (Identifier)
 
 
 State 16
 
-   48 Literal: STRING •
+   46 Literal: STRING •
 
-    $default  reduce using rule 48 (Literal)
+    $default  reduce using rule 46 (Literal)
 
 
 State 17
 
-   49 Literal: INTEGER •
+   47 Literal: INTEGER •
 
-    $default  reduce using rule 49 (Literal)
+    $default  reduce using rule 47 (Literal)
 
 
 State 18
 
-   50 Literal: FLOAT •
+   48 Literal: FLOAT •
 
-    $default  reduce using rule 50 (Literal)
+    $default  reduce using rule 48 (Literal)
 
 
 State 19
 
-   51 Literal: CHAR •
+   49 Literal: CHAR •
 
-    $default  reduce using rule 51 (Literal)
+    $default  reduce using rule 49 (Literal)
 
 
 State 20
 
-   53 Literal: MACRO •
+   51 Literal: MACRO •
 
-    $default  reduce using rule 53 (Literal)
+    $default  reduce using rule 51 (Literal)
 
 
 State 21
 
-   54 Literal: NIL •
+   52 Literal: NIL •
 
-    $default  reduce using rule 54 (Literal)
+    $default  reduce using rule 52 (Literal)
 
 
 State 22
@@ -594,8 +582,8 @@ State 23
 
 State 24
 
-   45 Call: NonAttributedExpression • LPAREN Expressions RPAREN
-   46     | NonAttributedExpression • LPAREN RPAREN
+   43 Call: NonAttributedExpression • LPAREN Expressions RPAREN
+   44     | NonAttributedExpression • LPAREN RPAREN
 
     LPAREN  shift, and go to state 62
 
@@ -654,7 +642,7 @@ State 31
 
     5 NonAttributedExpression: Call •
    14 Expression: Call •
-   65 CallStatement: Call • SEMI
+   63 CallStatement: Call • SEMI
 
     SEMI  shift, and go to state 63
 
@@ -682,14 +670,14 @@ State 33
 
 State 34
 
-   52 Literal: Identifier •
-   55 Identifier: Identifier • DOT IDENTIFIER
-   68 AssignmentTarget: Identifier •
+   50 Literal: Identifier •
+   53 Identifier: Identifier • DOT IDENTIFIER
+   66 AssignmentTarget: Identifier •
 
     DOT  shift, and go to state 64
 
-    EQ        reduce using rule 68 (AssignmentTarget)
-    $default  reduce using rule 52 (Literal)
+    EQ        reduce using rule 66 (AssignmentTarget)
+    $default  reduce using rule 50 (Literal)
 
 
 State 35
@@ -704,7 +692,7 @@ State 35
 State 36
 
    23 BlockBody: Statements • Expressions
-   58 Statements: Statements • Statement
+   56 Statements: Statements • Statement
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -754,57 +742,57 @@ State 36
 
 State 37
 
-   59 Statements: Statement •
+   57 Statements: Statement •
 
-    $default  reduce using rule 59 (Statements)
+    $default  reduce using rule 57 (Statements)
 
 
 State 38
 
-   60 Statement: CallStatement •
+   58 Statement: CallStatement •
 
-    $default  reduce using rule 60 (Statement)
+    $default  reduce using rule 58 (Statement)
 
 
 State 39
 
-   61 Statement: AssignmentStatement •
+   59 Statement: AssignmentStatement •
 
-    $default  reduce using rule 61 (Statement)
+    $default  reduce using rule 59 (Statement)
 
 
 State 40
 
-   66 AssignmentStatement: AssignmentTarget • EQ Expressions SEMI
+   64 AssignmentStatement: AssignmentTarget • EQ Expressions SEMI
 
     EQ  shift, and go to state 67
 
 
 State 41
 
-   62 Statement: ContinueStatement •
+   60 Statement: ContinueStatement •
 
-    $default  reduce using rule 62 (Statement)
+    $default  reduce using rule 60 (Statement)
 
 
 State 42
 
-   63 Statement: BreakStatement •
+   61 Statement: BreakStatement •
 
-    $default  reduce using rule 63 (Statement)
+    $default  reduce using rule 61 (Statement)
 
 
 State 43
 
-   64 Statement: LabelStatement •
+   62 Statement: LabelStatement •
 
-    $default  reduce using rule 64 (Statement)
+    $default  reduce using rule 62 (Statement)
 
 
 State 44
 
-   67 AssignmentTarget: AccessAttribute • IDENTIFIER TypeAttribute
-   85 AttributedExpression: AccessAttribute • Expression
+   65 AssignmentTarget: AccessAttribute • IDENTIFIER TypeAttribute
+   83 AttributedExpression: AccessAttribute • Expression
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -843,7 +831,7 @@ State 44
 
 State 45
 
-   86 AttributedExpression: PointerAttribute • AttributedExpression
+   84 AttributedExpression: PointerAttribute • AttributedExpression
 
     IN     shift, and go to state 7
     OUT    shift, and go to state 8
@@ -872,9 +860,9 @@ State 47
 
 State 48
 
-   56 Identifier: IDENTIFIER •
+   54 Identifier: IDENTIFIER •
 
-    $default  reduce using rule 56 (Identifier)
+    $default  reduce using rule 54 (Identifier)
 
 
 State 49
@@ -897,17 +885,17 @@ State 50
 
 State 51
 
-   52 Literal: Identifier •
-   55 Identifier: Identifier • DOT IDENTIFIER
+   50 Literal: Identifier •
+   53 Identifier: Identifier • DOT IDENTIFIER
 
     DOT  shift, and go to state 64
 
-    $default  reduce using rule 52 (Literal)
+    $default  reduce using rule 50 (Literal)
 
 
 State 52
 
-   85 AttributedExpression: AccessAttribute • Expression
+   83 AttributedExpression: AccessAttribute • Expression
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1001,7 +989,7 @@ State 54
 
 State 55
 
-   57 Type: TYPE LPAREN • Expression RPAREN LBRACE TypeEntries RBRACE
+   55 Type: TYPE LPAREN • Expression RPAREN LBRACE TypeEntries RBRACE
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1040,7 +1028,7 @@ State 55
 
 State 56
 
-   70 ContinueStatement: CONTINUE IDENTIFIER • Expressions SEMI
+   68 ContinueStatement: CONTINUE IDENTIFIER • Expressions SEMI
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1080,7 +1068,7 @@ State 56
 
 State 57
 
-   71 BreakStatement: BREAK IDENTIFIER • Expressions SEMI
+   69 BreakStatement: BREAK IDENTIFIER • Expressions SEMI
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1120,7 +1108,7 @@ State 57
 
 State 58
 
-   47 RuntimeExpression: RUNTIME LPAREN • Expression RPAREN
+   45 RuntimeExpression: RUNTIME LPAREN • Expression RPAREN
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1159,8 +1147,8 @@ State 58
 
 State 59
 
-   72 LabelStatement: IDENTIFIER COLON • MatchExpression SEMI
-   73               | IDENTIFIER COLON • SEMI
+   70 LabelStatement: IDENTIFIER COLON • MatchExpression SEMI
+   71               | IDENTIFIER COLON • SEMI
 
     SEMI   shift, and go to state 82
     MATCH  shift, and go to state 4
@@ -1216,8 +1204,8 @@ State 61
 
 State 62
 
-   45 Call: NonAttributedExpression LPAREN • Expressions RPAREN
-   46     | NonAttributedExpression LPAREN • RPAREN
+   43 Call: NonAttributedExpression LPAREN • Expressions RPAREN
+   44     | NonAttributedExpression LPAREN • RPAREN
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1258,14 +1246,14 @@ State 62
 
 State 63
 
-   65 CallStatement: Call SEMI •
+   63 CallStatement: Call SEMI •
 
-    $default  reduce using rule 65 (CallStatement)
+    $default  reduce using rule 63 (CallStatement)
 
 
 State 64
 
-   55 Identifier: Identifier DOT • IDENTIFIER
+   53 Identifier: Identifier DOT • IDENTIFIER
 
     IDENTIFIER  shift, and go to state 87
 
@@ -1282,14 +1270,14 @@ State 65
 
 State 66
 
-   58 Statements: Statements Statement •
+   56 Statements: Statements Statement •
 
-    $default  reduce using rule 58 (Statements)
+    $default  reduce using rule 56 (Statements)
 
 
 State 67
 
-   66 AssignmentStatement: AssignmentTarget EQ • Expressions SEMI
+   64 AssignmentStatement: AssignmentTarget EQ • Expressions SEMI
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1329,28 +1317,28 @@ State 67
 
 State 68
 
-   56 Identifier: IDENTIFIER •
-   67 AssignmentTarget: AccessAttribute IDENTIFIER • TypeAttribute
+   54 Identifier: IDENTIFIER •
+   65 AssignmentTarget: AccessAttribute IDENTIFIER • TypeAttribute
 
     COLON  shift, and go to state 89
 
-    $default  reduce using rule 56 (Identifier)
+    $default  reduce using rule 54 (Identifier)
 
     TypeAttribute  go to state 90
 
 
 State 69
 
-   85 AttributedExpression: AccessAttribute Expression •
+   83 AttributedExpression: AccessAttribute Expression •
 
-    $default  reduce using rule 85 (AttributedExpression)
+    $default  reduce using rule 83 (AttributedExpression)
 
 
 State 70
 
-   86 AttributedExpression: PointerAttribute AttributedExpression •
+   84 AttributedExpression: PointerAttribute AttributedExpression •
 
-    $default  reduce using rule 86 (AttributedExpression)
+    $default  reduce using rule 84 (AttributedExpression)
 
 
 State 71
@@ -1407,7 +1395,7 @@ State 77
 
 State 78
 
-   57 Type: TYPE LPAREN Expression • RPAREN LBRACE TypeEntries RBRACE
+   55 Type: TYPE LPAREN Expression • RPAREN LBRACE TypeEntries RBRACE
 
     RPAREN  shift, and go to state 95
 
@@ -1415,7 +1403,7 @@ State 78
 State 79
 
     2 Expressions: Expressions • COMMA Expression
-   70 ContinueStatement: CONTINUE IDENTIFIER Expressions • SEMI
+   68 ContinueStatement: CONTINUE IDENTIFIER Expressions • SEMI
 
     COMMA  shift, and go to state 61
     SEMI   shift, and go to state 96
@@ -1424,7 +1412,7 @@ State 79
 State 80
 
     2 Expressions: Expressions • COMMA Expression
-   71 BreakStatement: BREAK IDENTIFIER Expressions • SEMI
+   69 BreakStatement: BREAK IDENTIFIER Expressions • SEMI
 
     COMMA  shift, and go to state 61
     SEMI   shift, and go to state 97
@@ -1432,21 +1420,21 @@ State 80
 
 State 81
 
-   47 RuntimeExpression: RUNTIME LPAREN Expression • RPAREN
+   45 RuntimeExpression: RUNTIME LPAREN Expression • RPAREN
 
     RPAREN  shift, and go to state 98
 
 
 State 82
 
-   73 LabelStatement: IDENTIFIER COLON SEMI •
+   71 LabelStatement: IDENTIFIER COLON SEMI •
 
-    $default  reduce using rule 73 (LabelStatement)
+    $default  reduce using rule 71 (LabelStatement)
 
 
 State 83
 
-   72 LabelStatement: IDENTIFIER COLON MatchExpression • SEMI
+   70 LabelStatement: IDENTIFIER COLON MatchExpression • SEMI
 
     SEMI  shift, and go to state 99
 
@@ -1460,15 +1448,15 @@ State 84
 
 State 85
 
-   46 Call: NonAttributedExpression LPAREN RPAREN •
+   44 Call: NonAttributedExpression LPAREN RPAREN •
 
-    $default  reduce using rule 46 (Call)
+    $default  reduce using rule 44 (Call)
 
 
 State 86
 
     2 Expressions: Expressions • COMMA Expression
-   45 Call: NonAttributedExpression LPAREN Expressions • RPAREN
+   43 Call: NonAttributedExpression LPAREN Expressions • RPAREN
 
     COMMA   shift, and go to state 61
     RPAREN  shift, and go to state 100
@@ -1476,15 +1464,15 @@ State 86
 
 State 87
 
-   55 Identifier: Identifier DOT IDENTIFIER •
+   53 Identifier: Identifier DOT IDENTIFIER •
 
-    $default  reduce using rule 55 (Identifier)
+    $default  reduce using rule 53 (Identifier)
 
 
 State 88
 
     2 Expressions: Expressions • COMMA Expression
-   66 AssignmentStatement: AssignmentTarget EQ Expressions • SEMI
+   64 AssignmentStatement: AssignmentTarget EQ Expressions • SEMI
 
     COMMA  shift, and go to state 61
     SEMI   shift, and go to state 101
@@ -1492,7 +1480,7 @@ State 88
 
 State 89
 
-   76 TypeAttribute: COLON • Expression
+   74 TypeAttribute: COLON • Expression
 
     LBRACE      shift, and go to state 1
     LPAREN      shift, and go to state 2
@@ -1531,9 +1519,9 @@ State 89
 
 State 90
 
-   67 AssignmentTarget: AccessAttribute IDENTIFIER TypeAttribute •
+   65 AssignmentTarget: AccessAttribute IDENTIFIER TypeAttribute •
 
-    $default  reduce using rule 67 (AssignmentTarget)
+    $default  reduce using rule 65 (AssignmentTarget)
 
 
 State 91
@@ -1547,16 +1535,13 @@ State 92
 
    29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN • FunctionAttributesOptional FunctionBody PERCENT
 
-    EXTERNAL  shift, and go to state 104
-    INTERNAL  shift, and go to state 105
+    IDENTIFIER  shift, and go to state 104
 
     $default  reduce using rule 36 (FunctionAttributesOptional)
 
-    FunctionAttributesOptional  go to state 106
-    FunctionAttributes          go to state 107
-    FunctionAttribute           go to state 108
-    FunctionExternalAttribute   go to state 109
-    FunctionInternalAttribute   go to state 110
+    FunctionAttributesOptional  go to state 105
+    FunctionAttributes          go to state 106
+    FunctionAttribute           go to state 107
 
 
 State 93
@@ -1567,7 +1552,7 @@ State 93
     OUT    shift, and go to state 8
     INOUT  shift, and go to state 9
 
-    FunctionParameter  go to state 111
+    FunctionParameter  go to state 108
     AccessAttribute    go to state 77
 
 
@@ -1577,161 +1562,138 @@ State 94
 
     COLON  shift, and go to state 89
 
-    TypeAttribute  go to state 112
+    TypeAttribute  go to state 109
 
 
 State 95
 
-   57 Type: TYPE LPAREN Expression RPAREN • LBRACE TypeEntries RBRACE
+   55 Type: TYPE LPAREN Expression RPAREN • LBRACE TypeEntries RBRACE
 
-    LBRACE  shift, and go to state 113
+    LBRACE  shift, and go to state 110
 
 
 State 96
 
-   70 ContinueStatement: CONTINUE IDENTIFIER Expressions SEMI •
+   68 ContinueStatement: CONTINUE IDENTIFIER Expressions SEMI •
 
-    $default  reduce using rule 70 (ContinueStatement)
+    $default  reduce using rule 68 (ContinueStatement)
 
 
 State 97
 
-   71 BreakStatement: BREAK IDENTIFIER Expressions SEMI •
+   69 BreakStatement: BREAK IDENTIFIER Expressions SEMI •
 
-    $default  reduce using rule 71 (BreakStatement)
+    $default  reduce using rule 69 (BreakStatement)
 
 
 State 98
 
-   47 RuntimeExpression: RUNTIME LPAREN Expression RPAREN •
+   45 RuntimeExpression: RUNTIME LPAREN Expression RPAREN •
 
-    $default  reduce using rule 47 (RuntimeExpression)
+    $default  reduce using rule 45 (RuntimeExpression)
 
 
 State 99
 
-   72 LabelStatement: IDENTIFIER COLON MatchExpression SEMI •
+   70 LabelStatement: IDENTIFIER COLON MatchExpression SEMI •
 
-    $default  reduce using rule 72 (LabelStatement)
+    $default  reduce using rule 70 (LabelStatement)
 
 
 State 100
 
-   45 Call: NonAttributedExpression LPAREN Expressions RPAREN •
+   43 Call: NonAttributedExpression LPAREN Expressions RPAREN •
 
-    $default  reduce using rule 45 (Call)
+    $default  reduce using rule 43 (Call)
 
 
 State 101
 
-   66 AssignmentStatement: AssignmentTarget EQ Expressions SEMI •
+   64 AssignmentStatement: AssignmentTarget EQ Expressions SEMI •
 
-    $default  reduce using rule 66 (AssignmentStatement)
+    $default  reduce using rule 64 (AssignmentStatement)
 
 
 State 102
 
-   76 TypeAttribute: COLON Expression •
+   74 TypeAttribute: COLON Expression •
 
-    $default  reduce using rule 76 (TypeAttribute)
+    $default  reduce using rule 74 (TypeAttribute)
 
 
 State 103
 
    25 MatchExpression: MATCH LPAREN Expression RPAREN LBRACE • MatchCases RBRACE
 
-    CASE  shift, and go to state 114
+    CASE  shift, and go to state 111
 
-    MatchCases  go to state 115
-    MatchCase   go to state 116
+    MatchCases  go to state 112
+    MatchCase   go to state 113
 
 
 State 104
 
-   41 FunctionExternalAttribute: EXTERNAL • LPAREN Expressions RPAREN
+   39 FunctionAttribute: IDENTIFIER • LPAREN Expressions RPAREN
+   40                  | IDENTIFIER • LPAREN RPAREN
 
-    LPAREN  shift, and go to state 117
+    LPAREN  shift, and go to state 114
 
 
 State 105
 
-   42 FunctionInternalAttribute: INTERNAL • LPAREN Expressions RPAREN
+   29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN FunctionAttributesOptional • FunctionBody PERCENT
 
-    LPAREN  shift, and go to state 118
+    COLON  shift, and go to state 115
+
+    $default  reduce using rule 42 (FunctionBody)
+
+    FunctionBody  go to state 116
 
 
 State 106
 
-   29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN FunctionAttributesOptional • FunctionBody PERCENT
-
-    COLON  shift, and go to state 119
-
-    $default  reduce using rule 44 (FunctionBody)
-
-    FunctionBody  go to state 120
-
-
-State 107
-
    35 FunctionAttributesOptional: FunctionAttributes •
    37 FunctionAttributes: FunctionAttributes • FunctionAttribute
 
-    EXTERNAL  shift, and go to state 104
-    INTERNAL  shift, and go to state 105
+    IDENTIFIER  shift, and go to state 104
 
     $default  reduce using rule 35 (FunctionAttributesOptional)
 
-    FunctionAttribute          go to state 121
-    FunctionExternalAttribute  go to state 109
-    FunctionInternalAttribute  go to state 110
+    FunctionAttribute  go to state 117
 
 
-State 108
+State 107
 
    38 FunctionAttributes: FunctionAttribute •
 
     $default  reduce using rule 38 (FunctionAttributes)
 
 
-State 109
-
-   39 FunctionAttribute: FunctionExternalAttribute •
-
-    $default  reduce using rule 39 (FunctionAttribute)
-
-
-State 110
-
-   40 FunctionAttribute: FunctionInternalAttribute •
-
-    $default  reduce using rule 40 (FunctionAttribute)
-
-
-State 111
+State 108
 
    32 FunctionParameters: FunctionParameters COMMA FunctionParameter •
 
     $default  reduce using rule 32 (FunctionParameters)
 
 
-State 112
+State 109
 
    34 FunctionParameter: AccessAttribute IDENTIFIER TypeAttribute •
 
     $default  reduce using rule 34 (FunctionParameter)
 
 
-State 113
+State 110
 
-   57 Type: TYPE LPAREN Expression RPAREN LBRACE • TypeEntries RBRACE
+   55 Type: TYPE LPAREN Expression RPAREN LBRACE • TypeEntries RBRACE
 
-    IDENTIFIER  shift, and go to state 122
+    IDENTIFIER  shift, and go to state 118
 
-    TypeEntries  go to state 123
-    TypeEntry    go to state 124
+    TypeEntries  go to state 119
+    TypeEntry    go to state 120
 
 
-State 114
+State 111
 
    28 MatchCase: CASE • Expression COLON Expressions SEMI
 
@@ -1756,7 +1718,67 @@ State 114
 
     NonAttributedExpression  go to state 24
     WrappedExpressions       go to state 25
-    Expression               go to state 125
+    Expression               go to state 121
+    Block                    go to state 27
+    MatchExpression          go to state 29
+    Function                 go to state 30
+    Call                     go to state 50
+    RuntimeExpression        go to state 32
+    Literal                  go to state 33
+    Identifier               go to state 51
+    Type                     go to state 35
+    AccessAttribute          go to state 52
+    PointerAttribute         go to state 45
+    AttributedExpression     go to state 46
+
+
+State 112
+
+   25 MatchExpression: MATCH LPAREN Expression RPAREN LBRACE MatchCases • RBRACE
+   26 MatchCases: MatchCases • MatchCase
+
+    RBRACE  shift, and go to state 122
+    CASE    shift, and go to state 111
+
+    MatchCase  go to state 123
+
+
+State 113
+
+   27 MatchCases: MatchCase •
+
+    $default  reduce using rule 27 (MatchCases)
+
+
+State 114
+
+   39 FunctionAttribute: IDENTIFIER LPAREN • Expressions RPAREN
+   40                  | IDENTIFIER LPAREN • RPAREN
+
+    LBRACE      shift, and go to state 1
+    LPAREN      shift, and go to state 2
+    RPAREN      shift, and go to state 124
+    MATCH       shift, and go to state 4
+    FUNCTION    shift, and go to state 5
+    TYPE        shift, and go to state 6
+    IN          shift, and go to state 7
+    OUT         shift, and go to state 8
+    INOUT       shift, and go to state 9
+    REF         shift, and go to state 10
+    PTR         shift, and go to state 11
+    RUNTIME     shift, and go to state 14
+    IDENTIFIER  shift, and go to state 48
+    STRING      shift, and go to state 16
+    INTEGER     shift, and go to state 17
+    FLOAT       shift, and go to state 18
+    CHAR        shift, and go to state 19
+    MACRO       shift, and go to state 20
+    NIL         shift, and go to state 21
+
+    Expressions              go to state 125
+    NonAttributedExpression  go to state 24
+    WrappedExpressions       go to state 25
+    Expression               go to state 26
     Block                    go to state 27
     MatchExpression          go to state 29
     Function                 go to state 30
@@ -1772,271 +1794,171 @@ State 114
 
 State 115
 
-   25 MatchExpression: MATCH LPAREN Expression RPAREN LBRACE MatchCases • RBRACE
-   26 MatchCases: MatchCases • MatchCase
+   41 FunctionBody: COLON • Expressions
 
-    RBRACE  shift, and go to state 126
-    CASE    shift, and go to state 114
+    LBRACE      shift, and go to state 1
+    LPAREN      shift, and go to state 2
+    MATCH       shift, and go to state 4
+    FUNCTION    shift, and go to state 5
+    TYPE        shift, and go to state 6
+    IN          shift, and go to state 7
+    OUT         shift, and go to state 8
+    INOUT       shift, and go to state 9
+    REF         shift, and go to state 10
+    PTR         shift, and go to state 11
+    RUNTIME     shift, and go to state 14
+    IDENTIFIER  shift, and go to state 48
+    STRING      shift, and go to state 16
+    INTEGER     shift, and go to state 17
+    FLOAT       shift, and go to state 18
+    CHAR        shift, and go to state 19
+    MACRO       shift, and go to state 20
+    NIL         shift, and go to state 21
 
-    MatchCase  go to state 127
+    Expressions              go to state 126
+    NonAttributedExpression  go to state 24
+    WrappedExpressions       go to state 25
+    Expression               go to state 26
+    Block                    go to state 27
+    MatchExpression          go to state 29
+    Function                 go to state 30
+    Call                     go to state 50
+    RuntimeExpression        go to state 32
+    Literal                  go to state 33
+    Identifier               go to state 51
+    Type                     go to state 35
+    AccessAttribute          go to state 52
+    PointerAttribute         go to state 45
+    AttributedExpression     go to state 46
 
 
 State 116
 
-   27 MatchCases: MatchCase •
+   29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN FunctionAttributesOptional FunctionBody • PERCENT
 
-    $default  reduce using rule 27 (MatchCases)
+    PERCENT  shift, and go to state 127
 
 
 State 117
-
-   41 FunctionExternalAttribute: EXTERNAL LPAREN • Expressions RPAREN
-
-    LBRACE      shift, and go to state 1
-    LPAREN      shift, and go to state 2
-    MATCH       shift, and go to state 4
-    FUNCTION    shift, and go to state 5
-    TYPE        shift, and go to state 6
-    IN          shift, and go to state 7
-    OUT         shift, and go to state 8
-    INOUT       shift, and go to state 9
-    REF         shift, and go to state 10
-    PTR         shift, and go to state 11
-    RUNTIME     shift, and go to state 14
-    IDENTIFIER  shift, and go to state 48
-    STRING      shift, and go to state 16
-    INTEGER     shift, and go to state 17
-    FLOAT       shift, and go to state 18
-    CHAR        shift, and go to state 19
-    MACRO       shift, and go to state 20
-    NIL         shift, and go to state 21
-
-    Expressions              go to state 128
-    NonAttributedExpression  go to state 24
-    WrappedExpressions       go to state 25
-    Expression               go to state 26
-    Block                    go to state 27
-    MatchExpression          go to state 29
-    Function                 go to state 30
-    Call                     go to state 50
-    RuntimeExpression        go to state 32
-    Literal                  go to state 33
-    Identifier               go to state 51
-    Type                     go to state 35
-    AccessAttribute          go to state 52
-    PointerAttribute         go to state 45
-    AttributedExpression     go to state 46
-
-
-State 118
-
-   42 FunctionInternalAttribute: INTERNAL LPAREN • Expressions RPAREN
-
-    LBRACE      shift, and go to state 1
-    LPAREN      shift, and go to state 2
-    MATCH       shift, and go to state 4
-    FUNCTION    shift, and go to state 5
-    TYPE        shift, and go to state 6
-    IN          shift, and go to state 7
-    OUT         shift, and go to state 8
-    INOUT       shift, and go to state 9
-    REF         shift, and go to state 10
-    PTR         shift, and go to state 11
-    RUNTIME     shift, and go to state 14
-    IDENTIFIER  shift, and go to state 48
-    STRING      shift, and go to state 16
-    INTEGER     shift, and go to state 17
-    FLOAT       shift, and go to state 18
-    CHAR        shift, and go to state 19
-    MACRO       shift, and go to state 20
-    NIL         shift, and go to state 21
-
-    Expressions              go to state 129
-    NonAttributedExpression  go to state 24
-    WrappedExpressions       go to state 25
-    Expression               go to state 26
-    Block                    go to state 27
-    MatchExpression          go to state 29
-    Function                 go to state 30
-    Call                     go to state 50
-    RuntimeExpression        go to state 32
-    Literal                  go to state 33
-    Identifier               go to state 51
-    Type                     go to state 35
-    AccessAttribute          go to state 52
-    PointerAttribute         go to state 45
-    AttributedExpression     go to state 46
-
-
-State 119
-
-   43 FunctionBody: COLON • Expressions
-
-    LBRACE      shift, and go to state 1
-    LPAREN      shift, and go to state 2
-    MATCH       shift, and go to state 4
-    FUNCTION    shift, and go to state 5
-    TYPE        shift, and go to state 6
-    IN          shift, and go to state 7
-    OUT         shift, and go to state 8
-    INOUT       shift, and go to state 9
-    REF         shift, and go to state 10
-    PTR         shift, and go to state 11
-    RUNTIME     shift, and go to state 14
-    IDENTIFIER  shift, and go to state 48
-    STRING      shift, and go to state 16
-    INTEGER     shift, and go to state 17
-    FLOAT       shift, and go to state 18
-    CHAR        shift, and go to state 19
-    MACRO       shift, and go to state 20
-    NIL         shift, and go to state 21
-
-    Expressions              go to state 130
-    NonAttributedExpression  go to state 24
-    WrappedExpressions       go to state 25
-    Expression               go to state 26
-    Block                    go to state 27
-    MatchExpression          go to state 29
-    Function                 go to state 30
-    Call                     go to state 50
-    RuntimeExpression        go to state 32
-    Literal                  go to state 33
-    Identifier               go to state 51
-    Type                     go to state 35
-    AccessAttribute          go to state 52
-    PointerAttribute         go to state 45
-    AttributedExpression     go to state 46
-
-
-State 120
-
-   29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN FunctionAttributesOptional FunctionBody • PERCENT
-
-    PERCENT  shift, and go to state 131
-
-
-State 121
 
    37 FunctionAttributes: FunctionAttributes FunctionAttribute •
 
     $default  reduce using rule 37 (FunctionAttributes)
 
 
-State 122
+State 118
 
-   79 TypeEntry: IDENTIFIER • TypeAttributeOptional SEMI
+   77 TypeEntry: IDENTIFIER • TypeAttributeOptional SEMI
 
     COLON  shift, and go to state 89
 
-    $default  reduce using rule 75 (TypeAttributeOptional)
+    $default  reduce using rule 73 (TypeAttributeOptional)
 
-    TypeAttributeOptional  go to state 132
-    TypeAttribute          go to state 133
-
-
-State 123
-
-   57 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries • RBRACE
-   77 TypeEntries: TypeEntries • TypeEntry
-
-    RBRACE      shift, and go to state 134
-    IDENTIFIER  shift, and go to state 122
-
-    TypeEntry  go to state 135
+    TypeAttributeOptional  go to state 128
+    TypeAttribute          go to state 129
 
 
-State 124
+State 119
 
-   78 TypeEntries: TypeEntry •
+   55 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries • RBRACE
+   75 TypeEntries: TypeEntries • TypeEntry
 
-    $default  reduce using rule 78 (TypeEntries)
+    RBRACE      shift, and go to state 130
+    IDENTIFIER  shift, and go to state 118
+
+    TypeEntry  go to state 131
 
 
-State 125
+State 120
+
+   76 TypeEntries: TypeEntry •
+
+    $default  reduce using rule 76 (TypeEntries)
+
+
+State 121
 
    28 MatchCase: CASE Expression • COLON Expressions SEMI
 
-    COLON  shift, and go to state 136
+    COLON  shift, and go to state 132
 
 
-State 126
+State 122
 
    25 MatchExpression: MATCH LPAREN Expression RPAREN LBRACE MatchCases RBRACE •
 
     $default  reduce using rule 25 (MatchExpression)
 
 
-State 127
+State 123
 
    26 MatchCases: MatchCases MatchCase •
 
     $default  reduce using rule 26 (MatchCases)
 
 
-State 128
+State 124
+
+   40 FunctionAttribute: IDENTIFIER LPAREN RPAREN •
+
+    $default  reduce using rule 40 (FunctionAttribute)
+
+
+State 125
 
     2 Expressions: Expressions • COMMA Expression
-   41 FunctionExternalAttribute: EXTERNAL LPAREN Expressions • RPAREN
+   39 FunctionAttribute: IDENTIFIER LPAREN Expressions • RPAREN
 
     COMMA   shift, and go to state 61
-    RPAREN  shift, and go to state 137
+    RPAREN  shift, and go to state 133
 
 
-State 129
-
-    2 Expressions: Expressions • COMMA Expression
-   42 FunctionInternalAttribute: INTERNAL LPAREN Expressions • RPAREN
-
-    COMMA   shift, and go to state 61
-    RPAREN  shift, and go to state 138
-
-
-State 130
+State 126
 
     2 Expressions: Expressions • COMMA Expression
-   43 FunctionBody: COLON Expressions •
+   41 FunctionBody: COLON Expressions •
 
     COMMA  shift, and go to state 61
 
-    $default  reduce using rule 43 (FunctionBody)
+    $default  reduce using rule 41 (FunctionBody)
 
 
-State 131
+State 127
 
    29 Function: FUNCTION LPAREN FunctionParametersOptional RPAREN FunctionAttributesOptional FunctionBody PERCENT •
 
     $default  reduce using rule 29 (Function)
 
 
+State 128
+
+   77 TypeEntry: IDENTIFIER TypeAttributeOptional • SEMI
+
+    SEMI  shift, and go to state 134
+
+
+State 129
+
+   72 TypeAttributeOptional: TypeAttribute •
+
+    $default  reduce using rule 72 (TypeAttributeOptional)
+
+
+State 130
+
+   55 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries RBRACE •
+
+    $default  reduce using rule 55 (Type)
+
+
+State 131
+
+   75 TypeEntries: TypeEntries TypeEntry •
+
+    $default  reduce using rule 75 (TypeEntries)
+
+
 State 132
-
-   79 TypeEntry: IDENTIFIER TypeAttributeOptional • SEMI
-
-    SEMI  shift, and go to state 139
-
-
-State 133
-
-   74 TypeAttributeOptional: TypeAttribute •
-
-    $default  reduce using rule 74 (TypeAttributeOptional)
-
-
-State 134
-
-   57 Type: TYPE LPAREN Expression RPAREN LBRACE TypeEntries RBRACE •
-
-    $default  reduce using rule 57 (Type)
-
-
-State 135
-
-   77 TypeEntries: TypeEntries TypeEntry •
-
-    $default  reduce using rule 77 (TypeEntries)
-
-
-State 136
 
    28 MatchCase: CASE Expression COLON • Expressions SEMI
 
@@ -2059,7 +1981,7 @@ State 136
     MACRO       shift, and go to state 20
     NIL         shift, and go to state 21
 
-    Expressions              go to state 140
+    Expressions              go to state 135
     NonAttributedExpression  go to state 24
     WrappedExpressions       go to state 25
     Expression               go to state 26
@@ -2076,37 +1998,30 @@ State 136
     AttributedExpression     go to state 46
 
 
-State 137
+State 133
 
-   41 FunctionExternalAttribute: EXTERNAL LPAREN Expressions RPAREN •
+   39 FunctionAttribute: IDENTIFIER LPAREN Expressions RPAREN •
 
-    $default  reduce using rule 41 (FunctionExternalAttribute)
-
-
-State 138
-
-   42 FunctionInternalAttribute: INTERNAL LPAREN Expressions RPAREN •
-
-    $default  reduce using rule 42 (FunctionInternalAttribute)
+    $default  reduce using rule 39 (FunctionAttribute)
 
 
-State 139
+State 134
 
-   79 TypeEntry: IDENTIFIER TypeAttributeOptional SEMI •
+   77 TypeEntry: IDENTIFIER TypeAttributeOptional SEMI •
 
-    $default  reduce using rule 79 (TypeEntry)
+    $default  reduce using rule 77 (TypeEntry)
 
 
-State 140
+State 135
 
     2 Expressions: Expressions • COMMA Expression
    28 MatchCase: CASE Expression COLON Expressions • SEMI
 
     COMMA  shift, and go to state 61
-    SEMI   shift, and go to state 141
+    SEMI   shift, and go to state 136
 
 
-State 141
+State 136
 
    28 MatchCase: CASE Expression COLON Expressions SEMI •
 
